@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TOP – Share Your Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0f2ec;--card:#fff;--text:#111;--muted:#888;
+  --accent:#3a7d2c;--accent-light:#e8f5e3;--dot-inactive:#ddd;
+  --border:#e2e2e2;--pill-bg:#f2f4ee;--pill-sel-bg:#111;
+  --pill-sel-text:#fff;--pill-text:#444;--btn-bg:#111;
+  --btn-text:#fff;--inp-bg:#f5f5f2;
+}
+body.dark{
+  --bg:#0d0d0d;--card:#181818;--text:#f0f0f0;--muted:#5a5a5a;
+  --accent:#4ade80;--accent-light:#14532d;--dot-inactive:#2a2a2a;
+  --border:#272727;--pill-bg:#212121;--pill-sel-bg:#4ade80;
+  --pill-sel-text:#000;--pill-text:#aaa;--btn-bg:#4ade80;
+  --btn-text:#000;--inp-bg:#1f1f1f;
+}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:16px 14px 40px;transition:background .3s}
+.wrap{width:100%;max-width:420px}
+.header{display:flex;align-items:center;margin-bottom:14px}
+.logo{width:36px;height:36px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo span{color:#fff;font-weight:900;font-size:11px;letter-spacing:-.3px;text-align:center;line-height:1.1}
+.brand-text{margin-left:9px;flex:1}
+.brand-name{font-size:13px;font-weight:700;color:var(--text);line-height:1.2}
+.brand-tag{font-size:10px;color:var(--muted);font-weight:500}
+.veg-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:3px;vertical-align:middle}
+.toggle-btn{padding:6px 13px;border-radius:99px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-size:12px;font-weight:500;cursor:pointer;font-family:inherit}
+.card{background:var(--card);border-radius:20px;padding:22px 18px 20px;border:1.5px solid var(--border)}
+.dots{display:flex;gap:5px;margin-bottom:22px}
+.dot{height:5px;border-radius:99px;background:var(--dot-inactive);transition:all .3s}
+.dot.active{width:22px;background:var(--accent)}
+.dot.done{width:5px;background:var(--accent);opacity:.35}
+.step-label{font-size:10px;color:var(--muted);font-weight:700;margin-bottom:5px;letter-spacing:.7px;text-transform:uppercase}
+h1{font-size:22px;font-weight:800;color:var(--text);line-height:1.25;margin-bottom:6px}
+.sub{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:2px}
+.sec-head{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin:13px 0 7px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:2px}
+.pill{cursor:pointer;border-radius:99px;padding:9px 15px;font-size:13px;font-weight:500;border:1.5px solid var(--border);background:var(--pill-bg);color:var(--pill-text);transition:all .15s;user-select:none;font-family:inherit;line-height:1.3}
+.pill.sel{background:var(--pill-sel-bg);color:var(--pill-sel-text);border-color:var(--pill-sel-bg)}
+.rating-opt{cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-radius:13px;border:1.5px solid var(--border);background:var(--pill-bg);margin-bottom:9px;transition:all .15s}
+.rating-opt.sel{background:var(--pill-sel-bg);border-color:var(--pill-sel-bg)}
+.rating-opt.sel .ro-label{color:var(--pill-sel-text)}
+.ro-label{font-size:14px;font-weight:700;color:var(--text)}
+.stars-row{display:flex;gap:2px}
+.field-wrap{margin-bottom:14px}
+.field-label{font-size:10px;color:var(--muted);font-weight:700;display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.inp{width:100%;background:var(--inp-bg);border:1.5px solid var(--border);border-radius:11px;padding:11px 13px;font-size:14px;color:var(--text);font-family:inherit;outline:none;resize:none;transition:border-color .2s}
+.inp:focus{border-color:var(--accent)}
+.char-count{text-align:right;font-size:11px;color:var(--muted);margin-top:3px}
+.main-btn{width:100%;padding:15px;border-radius:99px;border:none;font-size:15px;font-weight:700;cursor:pointer;background:var(--btn-bg);color:var(--btn-text);font-family:inherit;transition:opacity .2s,transform .1s;margin-top:22px}
+.main-btn:disabled{opacity:.28;cursor:not-allowed}
+.main-btn:active:not(:disabled){transform:scale(.98)}
+.back-btn{background:none;border:none;font-family:inherit;font-size:13px;color:var(--muted);cursor:pointer;margin:9px auto 0;display:block;padding:7px 14px}
+.result-top{text-align:center;margin-bottom:18px}
+.result-icon{width:52px;height:52px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.result-title{font-size:20px;font-weight:800;color:var(--text);margin-bottom:5px}
+.result-sub{font-size:12px;color:var(--muted)}
+.review-box{background:var(--inp-bg);border:1.5px solid var(--border);border-radius:14px;padding:17px;font-size:14px;line-height:1.82;color:var(--text);white-space:pre-wrap}
+.info-note{font-size:11px;color:var(--muted);background:var(--accent-light);border-radius:8px;padding:8px 12px;margin-top:10px;line-height:1.6}
+.copy-btn{width:100%;padding:14px;border-radius:99px;border:1.5px solid var(--border);font-size:14px;font-weight:700;cursor:pointer;background:transparent;color:var(--text);font-family:inherit;margin-top:11px;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .15s}
+.copy-btn:hover{background:var(--pill-bg)}
+.google-btn{width:100%;padding:15px;border-radius:99px;border:none;font-size:14px;font-weight:700;cursor:pointer;background:var(--btn-bg);color:var(--btn-text);font-family:inherit;margin-top:9px;display:flex;align-items:center;justify-content:center;gap:7px}
+.regen-btn{background:none;border:none;font-family:inherit;font-size:12px;color:var(--muted);cursor:pointer;display:block;margin:10px auto 0;text-decoration:underline}
+.footer{text-align:center;font-size:11px;color:var(--muted);margin-top:14px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <div class="logo"><span>TOP</span></div>
+    <div class="brand-text">
+      <div class="brand-name">Taste of Protein</div>
+      <div class="brand-tag"><span class="veg-dot"></span>Pure Veg · Health First · Indiranagar</div>
+    </div>
+    <button class="toggle-btn" id="themeBtn">☾ Dark</button>
+  </div>
+  <div class="card" id="card"></div>
+  <p class="footer">100ft Road, Indiranagar, Bengaluru<br>Crafted with clean ingredients &amp; cold press oils</p>
+</div>
+
+<script>
+const GOOGLE_URL = "https://g.page/r/CbTDyZHb_3dpEBM/review";
+const SHEET_URL  = "YOUR_APPS_SCRIPT_URL_HERE";
+
+// ── STEPS ─────────────────────────────────────────────────────────────
+const STEPS = [
+  { id:1, q:"How did you get to know about us?", type:"single",
+    opts:[
+      {id:"walking",     l:"Walking by"},
+      {id:"google",      l:"Google search"},
+      {id:"social",      l:"Social media"},
+      {id:"recommended", l:"Someone recommended"},
+      {id:"online",      l:"Ordered online from us"}
+    ]
+  },
+  { id:2, q:"What did you have?", sub:"Pick up to 3", type:"multi", max:3,
+    sections:[
+      { head:"Mains", opts:[
+        {id:"rolls",      l:"Rolls & Wraps"},
+        {id:"burgers",    l:"Burgers"},
+        {id:"sandwiches", l:"Focaccia Sandwiches"},
+        {id:"bowls",      l:"Burrito Bowls"}
+      ]},
+      { head:"Starters & Sides", opts:[
+        {id:"momos",      l:"Momos"},
+        {id:"fingers",    l:"Tempeh / Tofu Fingers"},
+        {id:"bites",      l:"Tandoori Tempeh Bites"}
+      ]},
+      { head:"Drinks & Desserts", opts:[
+        {id:"shakes",     l:"Shakes & Smoothies"},
+        {id:"kombucha",   l:"Kombucha"},
+        {id:"desserts",   l:"Desserts"}
+      ]}
+    ]
+  },
+  { id:3, q:"What stood out?", sub:"Pick up to 3", type:"multi", max:3,
+    opts:[
+      {id:"taste",      l:"Taste & flavour"},
+      {id:"protein",    l:"High protein"},
+      {id:"pureveg",    l:"Pure veg menu"},
+      {id:"clean",      l:"Clean ingredients"},
+      {id:"wholewheat", l:"Wholewheat breads"},
+      {id:"value",      l:"Great value"},
+      {id:"speed",      l:"Quick service"},
+      {id:"staff",      l:"Friendly staff"}
+    ]
+  },
+  { id:4, q:"Overall, how was it?", type:"rating",
+    opts:[
+      {id:"loved", l:"Loved it",     stars:5},
+      {id:"good",  l:"Really good",  stars:4},
+      {id:"decent",l:"Pretty decent",stars:3}
+    ]
+  },
+  { id:5, q:"What made it memorable?", sub:"Optional — adds a personal touch", type:"text" }
+];
+
+// ── REVIEW ALGORITHM ──────────────────────────────────────────────────
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+const OPENS = {
+  walking:[
+    "Walked past TOP on 100ft Road and decided to pop in — genuinely glad I did.",
+    "Noticed TOP while passing through Indiranagar and figured I'd give it a shot.",
+    "Was just walking down 100ft Road when the place caught my eye.",
+    "Ducked into TOP on a whim while walking through Indiranagar — good decision."
+  ],
+  google:[
+    "Found TOP through a quick search for healthy food in Indiranagar.",
+    "Searched for high-protein places near me and TOP kept coming up.",
+    "Google led me to TOP on 100ft Road and it was worth the trip.",
+    "Looked up clean eating options in Indiranagar — TOP was at the top."
+  ],
+  social:[
+    "Had been seeing TOP on my feed for a while, finally made it to the Indiranagar outlet.",
+    "Came in after seeing posts about TOP — was curious and it was worth it.",
+    "Social media kept showing me TOP, so I finally visited 100ft Road.",
+    "Followed TOP online for a while before dropping by Indiranagar."
+  ],
+  recommended:[
+    "A friend had been going on about TOP for weeks — they were right.",
+    "Came on a recommendation to the 100ft Road outlet and it delivered.",
+    "Someone from the gym pointed me here. Made the trip to Indiranagar and it paid off.",
+    "Got recommended TOP by a colleague — glad I finally checked it out."
+  ],
+  online:[
+    "Been ordering from TOP online for a while — finally visited the Indiranagar outlet in person.",
+    "Already loved it from delivery orders, the in-person experience at 100ft Road is even better.",
+    "Ordered online a few times before coming into the Indiranagar spot. Worth it.",
+    "Was a regular online customer — first visit in person and it was exactly as expected."
+  ]
+};
+
+const FOOD_NOUNS = {
+  rolls:"the rolls", burgers:"the burger", sandwiches:"the focaccia sandwich",
+  bowls:"the burrito bowl", momos:"the momos", fingers:"the fingers",
+  bites:"the tempeh bites", shakes:"a shake", kombucha:"a kombucha", desserts:"dessert"
+};
+
+function foodLine(items, specific){
+  const noun = specific ? specific : items.length>0 ? (FOOD_NOUNS[items[0]]||"the food") : "the food";
+  const cap = noun.charAt(0).toUpperCase()+noun.slice(1);
+  return pick([
+    `Had ${noun} — filling and the flavours were proper.`,
+    `Went with ${noun} and was genuinely happy with it.`,
+    `${cap} hit the spot without feeling heavy.`,
+    `Tried ${noun}, which was better than I expected honestly.`,
+    `Ordered ${noun} — solid choice, no complaints.`
+  ]);
+}
+
+const HIGHLIGHT_MAP = {
+  taste:[
+    "Taste was on point — clearly not cutting corners.",
+    "Flavours were genuinely good, not just healthy-by-default bland."
+  ],
+  protein:[
+    "Good protein numbers for the price point.",
+    "Solid protein without it tasting like diet food."
+  ],
+  pureveg:[
+    "Pure veg with actual depth of flavour — not something you find often.",
+    "The pure veg approach works really well here."
+  ],
+  clean:[
+    "You can tell the ingredients are clean — it shows in the taste.",
+    "Clean ingredient list and it comes through in how the food feels."
+  ],
+  wholewheat:[
+    "Whole wheat base made a real difference — felt good eating it.",
+    "The whole wheat bread is worth calling out."
+  ],
+  value:["Good value for what you're getting.", "Reasonable pricing for this quality."],
+  speed:["Quick service — in and out without a long wait.", "Fast without feeling rushed or sloppy."],
+  staff:["Staff was easy to deal with, no fuss.", "Friendly staff, made it a comfortable visit."]
+};
+
+const BRAND_LINES = [
+  "Cold press oils and whole wheat — you can taste the difference from regular fast food.",
+  "Pure veg but they've worked on the flavours properly. Nothing feels like a compromise.",
+  "Clean ingredients throughout. Feels like food you don't have to feel bad about eating.",
+  "Impressed by how much care goes into it for a fast food spot.",
+  "Protein-forward food that actually tastes good — not easy to pull off.",
+  "Doesn't have that heavy feeling you usually get with fast food. A good sign."
+];
+
+function qualityLine(highlights){
+  if(highlights.length>0){
+    const h = highlights[Math.floor(Math.random()*highlights.length)];
+    if(HIGHLIGHT_MAP[h]) return pick(HIGHLIGHT_MAP[h])+" "+pick(BRAND_LINES);
+  }
+  return pick(BRAND_LINES);
+}
+
+const CLOSES = {
+  5:["Will definitely be back.","Already planning the next visit.","Solid spot in Indiranagar.","A go-to in Indiranagar now."],
+  4:["Would come back without hesitation.","A reliable spot on 100ft Road.","Good one to have in Indiranagar.","Worth the visit."],
+  3:["Decent overall — would give it another shot.","A fair option for healthy fast food in Indiranagar.","Worth trying if you're in the area."]
+};
+
+function buildReview(data){
+  const { discovery, items, highlights, rating, specificItem } = data;
+  const o = pick(OPENS[discovery]||OPENS.recommended);
+  const f = foodLine(items, specificItem.trim());
+  const q = qualityLine(highlights);
+  const c = pick(CLOSES[rating]||CLOSES[4]);
+  return `${o} ${f} ${q} ${c}`;
+}
+
+// ── GOOGLE SHEETS LOGGING ─────────────────────────────────────────────
+function getAllOpts(step){
+  if(step.sections) return step.sections.flatMap(s=>s.opts);
+  return step.opts||[];
+}
+
+async function logToSheet(data, review){
+  if(!SHEET_URL||SHEET_URL==="YOUR_APPS_SCRIPT_URL_HERE") return;
+  try {
+    const disc     = STEPS[0].opts.find(o=>o.id===data.discovery)?.l||data.discovery;
+    const itemLbls = getAllOpts(STEPS[1]).filter(o=>data.items.includes(o.id)).map(o=>o.l).join(", ");
+    const hlLbls   = STEPS[2].opts.filter(o=>data.highlights.includes(o.id)).map(o=>o.l).join(", ");
+    const rOpt     = STEPS[3].opts.find(o=>o.id===data.ratingId);
+    fetch(SHEET_URL,{
+      method:"POST", mode:"no-cors",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        timestamp:   new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}),
+        discovery:   disc,
+        items:       itemLbls,
+        highlights:  hlLbls,
+        rating:      rOpt?`${rOpt.stars} stars — ${rOpt.l}`:"",
+        specificItem:data.specificItem,
+        extraNote:   data.extraNote,
+        review:      review
+      })
+    });
+  } catch(e){ /* silent — never block customer */ }
+}
+
+// ── STATE ──────────────────────────────────────────────────────────────
+let state = { step:1, answers:{}, textItem:"", textExtra:"", review:"", dark:false };
+function sel(s){ return state.answers[s]||[]; }
+function canContinue(){
+  const st=STEPS[state.step-1];
+  if(st.type==="text") return true;
+  return (state.answers[state.step]||[]).length>0;
+}
+
+// ── SVG ────────────────────────────────────────────────────────────────
+function starsSVG(n,total=5){
+  let s="";
+  for(let i=0;i<total;i++)
+    s+=`<svg width="15" height="15" viewBox="0 0 16 16" fill="${i<n?"#F59E0B":"none"}" stroke="${i<n?"#F59E0B":"#ccc"}" stroke-width="1.2"><polygon points="8,1.5 10,6 15,6 11,9.5 12.5,14.5 8,11.5 3.5,14.5 5,9.5 1,6 6,6"/></svg>`;
+  return `<span class="stars-row">${s}</span>`;
+}
+function dotsHTML(cur,tot){
+  let d='<div class="dots">';
+  for(let i=1;i<=tot;i++) d+=`<div class="dot ${i===cur?"active":i<cur?"done":""}"></div>`;
+  return d+"</div>";
+}
+
+// ── RENDER ─────────────────────────────────────────────────────────────
+function render(){
+  const card=document.getElementById("card");
+  const s=state.step;
+
+  // Result screen
+  if(s===6&&state.review){
+    card.innerHTML=`
+      <div class="result-top">
+        <div class="result-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${state.dark?"#4ade80":"#3a7d2c"}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <p class="result-title">Your review is ready!</p>
+        <p class="result-sub">Copy → then tap Post on Google → paste</p>
+      </div>
+      <div class="review-box">${state.review}</div>
+      <div class="info-note">Tap <strong>Copy review</strong> first, then tap <strong>Post on Google</strong> — long press the review box on Google and tap Paste.</div>
+      <button class="copy-btn" id="copyBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy review
+      </button>
+      <button class="google-btn" id="googleBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66 2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Post on Google
+      </button>
+      <button class="regen-btn" id="regenBtn">Try a different version</button>`;
+
+    document.getElementById("copyBtn").onclick=()=>{
+      const copy=()=>{
+        const b=document.getElementById("copyBtn");
+        if(b){ b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Copied!'; }
+        setTimeout(()=>{ const b=document.getElementById("copyBtn"); if(b) b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy review'; },2500);
+      };
+      if(navigator.clipboard){
+        navigator.clipboard.writeText(state.review).then(copy).catch(()=>{
+          const el=document.createElement("textarea"); el.value=state.review;
+          document.body.appendChild(el); el.select(); document.execCommand("copy");
+          document.body.removeChild(el); copy();
+        });
+      } else {
+        const el=document.createElement("textarea"); el.value=state.review;
+        document.body.appendChild(el); el.select(); document.execCommand("copy");
+        document.body.removeChild(el); copy();
+      }
+    };
+    document.getElementById("googleBtn").onclick=()=>window.open(GOOGLE_URL,"_blank");
+    document.getElementById("regenBtn").onclick=()=>{ state.review=buildReview(collectData()); render(); };
+    return;
+  }
+
+  // Question steps
+  const step=STEPS[s-1];
+  let html=dotsHTML(s,5);
+  html+=`<p class="step-label">Step ${s} of 5</p><h1>${step.q}</h1>`;
+  if(step.sub&&step.type!=="text") html+=`<p class="sub">${step.sub}</p>`;
+
+  if(step.type==="single"){
+    html+='<div class="pills" style="margin-top:14px">';
+    step.opts.forEach(o=>{ const sel2=sel(s).includes(o.id); html+=`<button class="pill${sel2?" sel":""}" data-id="${o.id}">${o.l}</button>`; });
+    html+="</div>";
+  }
+
+  if(step.type==="multi"&&step.sections){
+    step.sections.forEach(sec=>{
+      html+=`<p class="sec-head">${sec.head}</p><div class="pills">`;
+      sec.opts.forEach(o=>{ const sel2=sel(s).includes(o.id); html+=`<button class="pill${sel2?" sel":""}" data-id="${o.id}">${o.l}</button>`; });
+      html+="</div>";
+    });
+  }
+
+  if(step.type==="multi"&&step.opts){
+    html+='<div class="pills" style="margin-top:12px">';
+    step.opts.forEach(o=>{ const sel2=sel(s).includes(o.id); html+=`<button class="pill${sel2?" sel":""}" data-id="${o.id}">${o.l}</button>`; });
+    html+="</div>";
+  }
+
+  if(step.type==="rating"){
+    html+='<div style="margin-top:14px">';
+    step.opts.forEach(o=>{ const sel2=sel(s).includes(o.id); html+=`<div class="rating-opt${sel2?" sel":""}" data-id="${o.id}"><span class="ro-label">${o.l}</span>${starsSVG(o.stars)}</div>`; });
+    html+="</div>";
+  }
+
+  if(step.type==="text"){
+    if(step.sub) html+=`<p style="font-size:12px;color:var(--muted);margin:4px 0 16px">${step.sub}</p>`;
+    html+=`<div class="field-wrap"><label class="field-label">What specifically did you order?</label>
+      <input type="text" class="inp" id="itemInp" maxlength="80" placeholder="e.g. OG Tempeh Burger, Peanut Power Shake" value="${state.textItem}"/>
+      <p class="char-count" id="ic">${state.textItem.length}/80</p></div>
+    <div class="field-wrap"><label class="field-label">Anything else to add?</label>
+      <textarea class="inp" id="extraInp" rows="3" maxlength="180" placeholder="Optional...">${state.textExtra}</textarea>
+      <p class="char-count" id="ec">${state.textExtra.length}/180</p></div>`;
+  }
+
+  html+=`<button class="main-btn" id="contBtn" ${canContinue()?"":"disabled"}>${s===5?"Generate my review →":"Continue"}</button>`;
+  if(s>1) html+=`<button class="back-btn" id="backBtn">← Back</button>`;
+  card.innerHTML=html;
+
+  card.querySelectorAll(".pill").forEach(btn=>{
+    btn.onclick=()=>{
+      const id=btn.dataset.id; const curr=state.answers[s]||[]; const st=STEPS[s-1];
+      if(st.type==="multi"){ if(curr.includes(id)) state.answers[s]=curr.filter(x=>x!==id); else if(curr.length<st.max) state.answers[s]=[...curr,id]; }
+      else state.answers[s]=[id];
+      render();
+    };
+  });
+  card.querySelectorAll(".rating-opt").forEach(el=>{ el.onclick=()=>{ state.answers[s]=[el.dataset.id]; render(); }; });
+
+  const ii=document.getElementById("itemInp");
+  const ei=document.getElementById("extraInp");
+  if(ii) ii.oninput=e=>{ state.textItem=e.target.value; const c=document.getElementById("ic"); if(c)c.textContent=`${state.textItem.length}/80`; };
+  if(ei) ei.oninput=e=>{ state.textExtra=e.target.value; const c=document.getElementById("ec"); if(c)c.textContent=`${state.textExtra.length}/180`; };
+
+  const cb=document.getElementById("contBtn");
+  if(cb) cb.onclick=()=>{ if(s<5){ state.step++; render(); } else generate(); };
+  const bb=document.getElementById("backBtn");
+  if(bb) bb.onclick=()=>{ state.step--; render(); };
+}
+
+function collectData(){
+  const discovery  =(state.answers[1]||[])[0]||"recommended";
+  const items      =state.answers[2]||[];
+  const highlights =state.answers[3]||[];
+  const rOpt       =STEPS[3].opts.find(o=>(state.answers[4]||[]).includes(o.id));
+  return { discovery, items, highlights, rating:rOpt?.stars||5, ratingId:rOpt?.id||"loved", specificItem:state.textItem, extraNote:state.textExtra };
+}
+
+function generate(){
+  const data=collectData();
+  state.review=buildReview(data);
+  state.step=6;
+  logToSheet(data,state.review);
+  render();
+}
+
+document.getElementById("themeBtn").onclick=()=>{
+  state.dark=!state.dark;
+  document.body.classList.toggle("dark",state.dark);
+  document.getElementById("themeBtn").textContent=state.dark?"☀ Light":"☾ Dark";
+};
+
+render();
+</script>
+</body>
+</html>
